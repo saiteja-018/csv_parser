@@ -1,4 +1,4 @@
-# Custom CSV Reader & Writer (Python)
+# 🚀 Custom CSV Reader & Writer (Python)
 
 ## 📌 Overview
 
@@ -17,72 +17,75 @@ The project also includes a **benchmark** comparing the custom implementation wi
 
 ## 📁 Project Structure
 
+```text
 csv_parser/
 │
-├── custom_csv.py # Core CSV reader & writer implementation
-├── benchmark.py # Performance comparison with Python's csv module
-├── test_csv.py # Functional tests for correctness
-├── sample_rw.py # Small demo showing reading & writing
-└── README.md # Documentation (this file)
+├── custom_csv.py        # Core CSV reader & writer implementation
+├── benchmark.py         # Performance comparison with Python's csv module
+├── test_csv.py          # Functional tests for correctness
+├── sample_rw.py         # Small demo showing reading & writing
+├── requirements.txt     # Dependencies (Python only)
+└── README.md            # Documentation (this file)
 
 
 ---
+```
 
 ## 🚀 Features
 
 ### **CustomCsvReader**
 - Iterator-based reader (`__iter__`, `__next__`)
 - Handles:
-  - Commas inside fields
-  - Quoted fields
-  - Escaped quotes (`""`)
-  - Newlines inside quoted fields
-- Uses a **state machine** to understand parsing context
-- Reads the file **character by character** for full control
-- Operates in a **streaming fashion** (efficient for large files)
+  - Commas inside fields  
+  - Quoted fields  
+  - Escaped quotes (`""`)  
+  - Newlines inside fields  
+- Uses a **state machine** for accurate parsing  
+- Reads file **character by character**  
+- Streams data efficiently (no full file load)
 
 ### **CustomCsvWriter**
-- Writes rows to CSV
+- Writes rows to CSV format
 - Automatically quotes fields containing:
-  - Commas
-  - Quotes
-  - Newlines
-- Escapes internal quotes by doubling them
-- Fully compatible with Python’s csv library
+  - Commas  
+  - Quotes  
+  - Newlines  
+- Escapes internal quotes by doubling them  
+- Output compatible with Python's built-in `csv` module
 
 ### **Benchmark**
-- Generates a synthetic CSV file (10,000 rows × 5 columns)
-- Measures:
-  - Read speed (Custom vs Python csv)
-  - Write speed (Custom vs Python csv)
-- Produces average runtime results
+- Generates synthetic CSV file (10,000 rows × 5 columns)
+- Compares:
+  - Read speed: Custom vs Python csv
+  - Write speed: Custom vs Python csv
+- Prints clean average runtime results
 
 ### **Tests**
 Covers:
 - Basic rows  
-- Commas inside fields  
-- Quotes inside fields  
+- Commas in fields  
+- Quotes in fields  
 - Multiline fields  
-- Round-trip validation (write → read)  
+- Round-trip validation (`write → read → match`)
 
 ---
 
 ## 📦 Installation
 
 No external dependencies are required.  
-Just ensure you have **Python 3.8+** installed.
+Make sure you have **Python 3.8+** installed.
 
 ```bash
-git clone <your-repository>
+git clone <your-repository-url>
 cd csv_parser
+pip install -r requirements.txt
 ```
-
 🧪 Running Tests
 
 To verify correctness:
-
+```
 python test_csv.py
-
+```
 
 Expected output:
 
@@ -90,14 +93,11 @@ Running tests...
 All tests passed!
 
 ⚡ Running the Benchmark
-
-Compare performance with the built-in csv module:
-
+```
 python benchmark.py
-
-
-Example output (will vary per machine):
-
+```
+Example output (will vary):
+```
 === READ BENCHMARK (average over runs) ===
 CustomCsvReader avg: 0.1805 seconds
 csv.reader      avg: 0.0452 seconds
@@ -105,12 +105,12 @@ csv.reader      avg: 0.0452 seconds
 === WRITE BENCHMARK (average over runs) ===
 CustomCsvWriter avg: 0.0953 seconds
 csv.writer      avg: 0.0328 seconds
-
+```
 🔍 Benchmark Interpretation
 
-Python’s csv module is significantly faster — expected because it's written in optimized C.
+Python’s csv module is significantly faster — this is expected because it is written in optimized C.
 
-The custom implementation is still quite efficient and excellent for:
+The custom implementation is still quite efficient and is excellent for:
 
 Educational purposes
 
@@ -119,7 +119,8 @@ Custom CSV formats
 Understanding parsing internals
 
 📘 Usage Examples
-Writing CSV
+✏️ Writing CSV
+```
 from custom_csv import CustomCsvWriter
 
 rows = [
@@ -131,24 +132,24 @@ rows = [
 
 with CustomCsvWriter("output.csv") as writer:
     writer.writerows(rows)
-
-Reading CSV
+```
+📖 Reading CSV
+```
 from custom_csv import CustomCsvReader
 
 with CustomCsvReader("output.csv") as reader:
     for row in reader:
         print(row)
-
-
+```
 Example output:
-
+```
 ['id', 'name', 'comment']
 ['1', 'Alice', 'hello, world']
 ['2', 'Bob', 'He said "hi"']
 ['3', 'Carol', 'line1', 'line2']
-
+```
 🏗 Internal Design Notes
-Parsing Strategy
+🔹 Parsing Strategy (Reader)
 
 The reader uses a character-by-character state machine:
 
@@ -164,15 +165,15 @@ LF (\n)
 
 CRLF (\r\n)
 
-Writing Strategy
+🔹 Writing Strategy (Writer)
 
-Check if a field needs quoting.
+Check if a field needs quoting
 
-Replace " with "" inside fields.
+Replace " with "" inside fields
 
-Wrap field in quotes if necessary.
+Wrap field in double quotes if necessary
 
-Join fields using the chosen delimiter.
+Join fields using the chosen delimiter
 
 🎓 Educational Value
 
@@ -192,22 +193,12 @@ Writing robust parsing logic for real-world applications
 
 🙌 Acknowledgements
 
-Inspired by the CSV standard (RFC 4180) and Python’s built-in csv module.
+Inspired by:
+
+The CSV standard (RFC 4180)
+
+Python’s built-in csv module
 
 📜 License
 
-You may use, modify, or submit this project freely for educational purposes.
-
-
----
-
-# 🎉 Your README.md is ready!
-
-If you want, I can also generate:
-
-📌 A **PDF project report**  
-📌 A **PowerPoint presentation**  
-📌 A **GitHub README with badges & visuals**  
-📌 A **flowchart diagram** explaining the parser  
-
-Just tell me!
+Free to use for learning, submissions, and educational purposes.

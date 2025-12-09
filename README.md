@@ -75,6 +75,7 @@ Just ensure you have **Python 3.8+** installed.
 ```bash
 git clone <your-repository>
 cd csv_parser
+```
 
 🧪 Running Tests
 

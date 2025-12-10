@@ -76,7 +76,7 @@ No external dependencies are required.
 Make sure you have **Python 3.8+** installed.
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/saiteja-018/csv_parser
 cd csv_parser
 pip install -r requirements.txt
 ```
@@ -157,47 +157,47 @@ in_quotes = True → delimiter and newline are treated as literal characters
 
 "" sequence → converted into a single "
 
-Proper handling of:
+🔹Proper handling of:
 
-CR (\r)
+-CR (\r)
 
-LF (\n)
+-LF (\n)
 
-CRLF (\r\n)
+-CRLF (\r\n)
 
 🔹 Writing Strategy (Writer)
 
-Check if a field needs quoting
+-Check if a field needs quoting
 
-Replace " with "" inside fields
+-Replace " with "" inside fields
 
-Wrap field in double quotes if necessary
+-Wrap field in double quotes if necessary
 
-Join fields using the chosen delimiter
+-Join fields using the chosen delimiter
 
 🎓 Educational Value
 
-This project teaches:
+🔹This project teaches:
 
-Low-level CSV parsing logic
+-Low-level CSV parsing logic
 
-String processing
+-String processing
 
-State machine design
+-State machine design
 
-File I/O handling
+-File I/O handling
 
-Benchmarking in Python
+-Benchmarking in Python
 
-Writing robust parsing logic for real-world applications
+-Writing robust parsing logic for real-world applications
 
 🙌 Acknowledgements
 
 Inspired by:
 
-The CSV standard (RFC 4180)
+-The CSV standard (RFC 4180)
 
-Python’s built-in csv module
+-Python’s built-in csv module
 
 📜 License
 
